@@ -60,17 +60,17 @@
 <body>
   <h1>🌳 Forge Master Research - by Kayzee</h1>
   <h2 style="font-weight:normal">Instructions</h2>
-  <h3>1. Input tech node tier and level out of 5</h3>
+  <h3>1. Input tech node tier and level out of 6</h3>
   <h3>2. Input Tech discount and research speed boosts (enter as percent values, e.g. 12 for 12%)</h3>
 
   <div class="grid-row">
     <div class="column" id="inputs">
       <h2 style="margin:6px 0">Inputs</h2>
       <div id="input">
-        <label><input type="number" id="e1_tier" value="1" step="1" min="1" max="5"/> Tier (1-5)</label>
+        <label><input type="number" id="e1_tier" value="1" step="1" min="1" max="6"/> Tier (1-6)</label>
         <label><input type="number" id="e1_level" value="1" step="1" min="1" max="5"/> Level (1-5)</label>
-        <label><input type="number" id="e1_speed" value="0" step="any"/> Research Speed (%)</label>
-        <label><input type="number" id="e1_discount" value="0" step="any"/> Research Discount (%)</label>
+        <label><input type="number" id="e1_speed" value="0" step="any"/> Research Speed (Max 100%)</label>
+        <label><input type="number" id="e1_discount" value="0" step="any"/> Research Discount (Max 60%)</label>
       </div>
       <div class="stats" id="input_stats"></div>
       <div style="margin-top:12px;">
@@ -94,21 +94,26 @@
           <tr><td>Tier 2, 3/5</td><td>316</td><td>10h 40m</td></tr>
           <tr><td>Tier 2, 4/5</td><td>443</td><td>21h 20m</td></tr>
           <tr><td>Tier 2, 5/5</td><td>620</td><td>23h 28m</td></tr>
-          <tr><td>Tier 3, 1/5</td><td>868</td><td>1d 1h 48m</td></tr>
-          <tr><td>Tier 3, 2/5</td><td>1007</td><td>1d 4h 23m</td></tr>
+          <tr><td>Tier 3, 1/5</td><td>868</td><td>1d 1h 49m</td></tr>
+          <tr><td>Tier 3, 2/5</td><td>1007</td><td>1d 4h 24m</td></tr>
           <tr><td>Tier 3, 3/5</td><td>1168</td><td>1d 7h 14m</td></tr>
           <tr><td>Tier 3, 4/5</td><td>1354</td><td>1d 10h 21m</td></tr>
-          <tr><td>Tier 3, 5/5</td><td>1571</td><td>1d 13h 47m</td></tr>
+          <tr><td>Tier 3, 5/5</td><td>1571</td><td>1d 13h 48m</td></tr>
           <tr><td>Tier 4, 1/5</td><td>1823</td><td>1d 17h 34m</td></tr>
-          <tr><td>Tier 4, 2/5</td><td>2114</td><td>1d 21h 43m</td></tr>
+          <tr><td>Tier 4, 2/5</td><td>2114</td><td>1d 21h 44m</td></tr>
           <tr><td>Tier 4, 3/5</td><td>2452</td><td>2d 2h 18m</td></tr>
-          <tr><td>Tier 4, 4/5</td><td>2845</td><td>2d 7h 19m</td></tr>
-          <tr><td>Tier 4, 5/5</td><td>3300</td><td>2d 12h 51m</td></tr>
+          <tr><td>Tier 4, 4/5</td><td>2845</td><td>2d 7h 20m</td></tr>
+          <tr><td>Tier 4, 5/5</td><td>3300</td><td>2d 12h 52m</td></tr>
           <tr><td>Tier 5, 1/5</td><td>3828</td><td>2d 18h 57m</td></tr>
-          <tr><td>Tier 5, 2/5</td><td>4441</td><td>3d 1h 38m</td></tr>
-          <tr><td>Tier 5, 3/5</td><td>5151</td><td>3d 9h</td></tr>
-          <tr><td>Tier 5, 4/5</td><td>5975</td><td>3d 17h 6m</td></tr>
-          <tr><td>Tier 5, 5/5</td><td>6931</td><td>4d 2h 1m</td></tr>
+          <tr><td>Tier 5, 2/5</td><td>4441</td><td>3d 1h 39m</td></tr>
+          <tr><td>Tier 5, 3/5</td><td>5151</td><td>3d 9h 1m</td></tr>
+          <tr><td>Tier 5, 4/5</td><td>5975</td><td>3d 17h 7m</td></tr>
+          <tr><td>Tier 5, 5/5</td><td>6931</td><td>4d 2h 2m</td></tr>
+          <tr><td>Tier 6, 1/5</td><td>15000</td><td>4d 11h 50m</td></tr>
+          <tr><td>Tier 6, 2/5</td><td>17000</td><td>4d 22h 37m</td></tr>
+          <tr><td>Tier 6, 3/5</td><td>20000</td><td>5d 10h 28m</td></tr>
+          <tr><td>Tier 6, 4/5</td><td>25000</td><td>5d 23h 31m</td></tr>
+          <tr><td>Tier 6, 5/5</td><td>30000</td><td>6d 13h 52m</td></tr>
         </tbody>
       </table>
     </div>

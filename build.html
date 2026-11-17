@@ -58,7 +58,7 @@
 </head>
 
 <body>
-  <h1>👷 Forge Master Builds - by Kayzee</h1>
+  <h1>👷 Forge Master Builds (Season 3) - by Kayzee</h1>
   <h2 style="font-weight:normal">Instructions</h2>
   <h3>1. Select Build type</h3>
   <h3>2. Select Substat %</h3>
@@ -90,7 +90,7 @@
     <button onclick="build(10)">Late Melee</button>
     <button onclick="build(11)">Late Skill</button>
     <button onclick="build(12)">Late Regen</button>
-    <button onclick="build(13)">Late Reflect</button>
+    <button onclick="build(13)">Late Mira</button>
   </div>
   <h3>Substat Quality (100% is max substats)</h3>
   <div style="margin-bottom:12px;">
@@ -108,6 +108,7 @@
   <div>Survival is scaled to (100%+Health) and (100%-block)</div>
   <div>RNG = product of all RNG sources :{(100%-rng)/10%}</div>
   <div>scores are based on 100% Substats</div>
+  <div>Fairies are assumed lvl 20 but may not be included in scoring</div>
 
   <div class="stats" id="input_stats"></div>
   <div style="margin-top:12px;">
@@ -180,7 +181,7 @@
         $('build_choice').textContent = 'Late Regen';
         break;
       case 13:
-        $('build_choice').textContent = 'Late Reflect';
+        $('build_choice').textContent = 'Late Mira';
         break;
       default:
         $('build_choice').textContent = 'N/A';
@@ -346,103 +347,85 @@
         resultText += 'Total score 47.3, RNG of 4' + '\n';
         break;
       case 'Late Range':
-        num = 7*0.80*substats;
-        resultText += '(7)Crit. Damage: ' + num.toFixed(0) + '%\n';
-        num = 6*0.40*substats;
-        resultText += '(6)Attack Speed: ' + num.toFixed(0) + '%\n';
-        num = Math.min(100,3*0.20*substats);
-        resultText += '(3)Double Chance: ' + num.toFixed(0) + '%\n';
+        num = 6*0.12*substats;
+        resultText += '(6)Crit. Chance: ' + num.toFixed(1) + '%\n';
+        num = 6*0.80*substats;
+        resultText += '(6)Crit. Damage: ' + num.toFixed(0) + '%\n';
+        num = 5*0.40*substats;
+        resultText += '(5)Attack Speed: ' + num.toFixed(0) + '%\n';
+        num = Math.min(100,4*0.20*substats);
+        resultText += '(4)Double Chance: ' + num.toFixed(0) + '%\n';
         num = 3*0.20*substats;
         resultText += '(3)Lifesteal: ' + num.toFixed(0) + '%\n';
-        num = 3*0.30*substats;
-        resultText += '(3)Skill: ' + num.toFixed(1) + '%\n';
-        num = Math.floor(num/15);
-        num = Math.min(80,20*num);
-        resultText += '~ Crit Fairy gives Crit. Chance: ' + num.toFixed(0) + '%\n';
-        num = 1*0.15*substats;
-        resultText += '(1)Damage: ' + num.toFixed(2) + '%\n';
-        num = 1*0.15*substats;
-        resultText += '(1)Ranged: ' + num.toFixed(2) + '%\n';
-        resultText += '\n' + 'DPS score 40.6' + '\n';
-        resultText += 'Skill score 2.2' + '\n';
-        resultText += 'Survival score 12.2' + '\n';
-        resultText += 'Total score 1090, RNG of 8' + '\n';
+        resultText += '~ Lora gives +220% damage every 5th hit \n';
+        resultText += '\n' + 'DPS score 36.9' + '\n';
+        resultText += 'Survival score 11.1' + '\n';
+        resultText += 'Total score 409.6, RNG of 7.2' + '\n';
         break;
       case 'Late Melee':
-        num = 6*0.80*substats;
-        resultText += '(6)Crit. Damage: ' + num.toFixed(0) + '%\n';
         num = 6*0.50*substats;
-        resultText += '(6)Melee: ' + num.toFixed(0) + '%\n';
+        resultText += '(6)Melee: ' + num.toFixed(1) + '%\n';
         num = 5*0.40*substats;
         resultText += '(5)Attack Speed: ' + num.toFixed(0) + '%\n';
+        num = Math.min(100,5*0.20*substats);
+        resultText += '(5)Double Chance: ' + num.toFixed(0) + '%\n';
         num = 4*0.20*substats;
         resultText += '(4)Lifesteal: ' + num.toFixed(0) + '%\n';
-        num = 3*0.30*substats;
-        resultText += '(3)Skill: ' + num.toFixed(1) + '%\n';
-        num = num/15;
-        num = Math.min(80,20*Math.floor(num));
-        resultText += '~ Crit Fairy gives Crit. Chance: ' + num.toFixed(0) + '%\n';
-        resultText += '\n' + 'DPS score 60' + '\n';
+        num = 4*0.15*substats;
+        resultText += '(4)Health: ' + num.toFixed(1) + '%\n';
+        num = 15*Math.floor(num/10);
+        resultText += '~ Tira Fairy gives Damage: ' + num.toFixed(0) + '%\n';
+        resultText += '\n' + 'DPS score 45.6' + '\n';
         resultText += 'Skill score 1.9' + '\n';
-        resultText += 'Survival score 9.6' + '\n';
-        resultText += 'Total score 1094, RNG of 2' + '\n';
+        resultText += 'Survival score 11.7' + '\n';
+        resultText += 'Total score 1,013.7' + '\n';
         break;
       case 'Late Skill':
-        num = 6*0.80*substats;
-        resultText += '(6)Crit. Damage: ' + num.toFixed(0) + '%\n';
-        num = 5*0.40*substats;
-        resultText += '(5)Attack Speed: ' + num.toFixed(0) + '%\n';
-        num = Math.min(100,2*0.20*substats);
-        resultText += '(2)Double Chance: ' + num.toFixed(0) + '%\n';
-        num = 2*0.20*substats;
-        resultText += '(2)Lifesteal: ' + num.toFixed(0) + '%\n';
-        num = 7*0.30*substats;
-        resultText += '(6)Skill: ' + num.toFixed(1) + '%\n';
-        num = num/15;
-        num = Math.min(80,20*Math.floor(num));
-        resultText += '~ Crit Fairy gives Crit. Chance: ' + num.toFixed(0) + '%\n';
-        num = 1*0.15*substats;
-        resultText += '(1)Damage: ' + num.toFixed(2) + '%\n';
-        num = 1*0.15*substats;
-        resultText += '(1)Range: ' + num.toFixed(2) + '%\n';
-        num = 1*0.15*substats;
-        resultText += '(1)Health: ' + num.toFixed(2) + '%\n';
-        resultText += '\n' + 'DPS score 27.8' + '\n';
-        resultText += 'Skill score 2.1' + '\n';
-        resultText += 'Survival score 6.4' + '\n';
-        resultText += 'Total score 373.6, RNG of 12' + '\n';
+        num = 8*0.30*substats;
+        resultText += '(8)Skill: ' + num.toFixed(0) + '%\n';
+        num = 8*0.05*substats;
+        resultText += '(8)Block: ' + num.toFixed(0) + '%\n';
+        num = 8*0.15*substats;
+        resultText += '(8)Health: ' + num.toFixed(0) + '%\n';
+        num = 15*Math.floor(num/10);
+        resultText += '~ Tira Fairy gives Damage: ' + num.toFixed(0) + '%\n';
+        resultText += '\n' + 'DPS score 2.8' + '\n';
+        resultText += 'Skill score 9.5' + '\n';
+        resultText += 'Survival score 3.7' + '\n';
+        resultText += 'Total score 98.4, RNG of 6' + '\n';
         break;
       case 'Late Regen':
         num = 12*0.04*substats;
         resultText += '(12)Regen: ' + num.toFixed(1) + '%\n';
-        num = 3*0.30*substats;
-        resultText += '(3)Skill: ' + num.toFixed(1) + '%\n';
+        num = 4*0.30*substats;
+        resultText += '(4)Skill: ' + num.toFixed(1) + '%\n';
         num = 8*0.15*substats;
         resultText += '(8)Health: ' + num.toFixed(0) + '%\n';
-        num = 1*0.07*substats;
-        resultText += '(1)Cooldown: ' + num.toFixed(2) + '%\n';
-        num = Math.min(30,5*Math.floor(num));
-        resultText += '~ Block Fairy gives Block Chance: ' + num.toFixed(0) + '%\n';
-        resultText += '\n' + 'Skill score 1.9' + '\n';
-        resultText += 'Survival score 23.3' + '\n';
-        resultText += 'Total score 44.3, RNG of 7' + '\n';
+        num = 15*Math.floor(num/10);
+        resultText += '~ Tira Fairy gives Damage: ' + num.toFixed(0) + '%\n';
+        resultText += '\n' + 'DPS score 2.8' + '\n';
+        resultText += 'Skill score 6.2' + '\n';
+        resultText += 'Survival score 16.3' + '\n';
+        resultText += 'Total score 283.0' + '\n';
         break;
-      case 'Late Reflect':
-        num = 6*0.30*substats;
-        resultText += '(6)Skill: ' + num.toFixed(0) + '%\n';
-        num = 3*0.15*substats;
-        resultText += '(3)Damage: ' + num.toFixed(2) + '%\n';
-        num = 3*0.15*substats;
-        resultText += '(3)Health: ' + num.toFixed(2) + '%\n';
-        num = num/10;
-        num = Math.min(30,12*Math.floor(num));
-        resultText += '~ Reflect Fairy gives Reflect Chance: ' + num.toFixed(0) + '%\n';
-        num = 12*0.05*substats;
-        resultText += '(12)Block: ' + num.toFixed(0) + '%\n';
-        resultText += '\n' + 'DPS score 1.5' + '\n';
-        resultText += 'Skill score 4.1' + '\n';
-        resultText += 'Survival score 3.6' + '\n';
-        resultText += 'Total score 22.1, RNG of 28' + '\n';
+      case 'Late Mira':
+        num = 6*0.50*substats;
+        resultText += '(6)Melee: ' + num.toFixed(1) + '%\n';
+        num = 5*0.40*substats;
+        resultText += '(5)Attack Speed: ' + num.toFixed(0) + '%\n';
+        num = Math.min(100,3*0.20*substats);
+        resultText += '(3)Double Chance: ' + num.toFixed(0) + '%\n';
+        num = 3*0.20*substats;
+        resultText += '(3)Lifesteal: ' + num.toFixed(0) + '%\n';
+        num = 4*0.15*substats;
+        resultText += '(4)Health: ' + num.toFixed(1) + '%\n';
+        num = 3*0.07*substats;
+        resultText += '(3)Cooldown: ' + num.toFixed(2) + '%\n';
+        num = Math.min(70,15*Math.floor(num/10));
+        resultText += '~ Mira Fairy gives Crit Damage Reduction: ' + num.toFixed(0) + '%\n';
+        resultText += '\n' + 'DPS score 19.2' + '\n';
+        resultText += 'Survival score 12.3' + '\n';
+        resultText += 'Total score 236.2, RNG of 4' + '\n';
         break;
       default:
         resultText += 'Something went wrong';
