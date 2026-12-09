@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FM Forge</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --accent: #26e;
+      --muted: #678;
+      --bg: #012;
+      --panel: #162;
+      --text: #fff;
+      --good-bg: #eff;
+      --bad-bg: #fee;
+    }
+    body { font-family: Arial, sans-serif; padding: 20px; background: #040404; color: var(--text); }
+    button { margin-top: 12px; padding: 8px 14px; }
+    #introduction { white-space: pre-wrap; }
+    #basics { white-space: pre-wrap; }
+    #techtree { white-space: pre-wrap; }
+    #clanwars { white-space: pre-wrap; }
+    #ascension { white-space: pre-wrap; }
+    #expansion { white-space: pre-wrap; }
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 0 auto 12px;
+      padding: 8px 0;
+    }
+    .card {
+      display: inline-block;
+      text-decoration: none; /* remove underline */
+      color: inherit;        /* keep text color */
+      background: var(--panel);
+      border: 1px solid #dfe6f6;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 600;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .card:hover {
+      background: var(--accent);
+      color: #081326;
+      transform: translateY(-4px);
+    }
+    .small-note { font-size:0.9rem; color:var(--muted); margin-top:8px; }
+    .grid-row { display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start; }
+    .column { min-width:200px; }
+    .simple-table th, .simple-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f0f6ff;
+      color: var(--text);
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🧭 Forge Master Walkthrough - by Kayzee</h1>
+    
+  <div style="margin-top:12px;">
+    <button onclick="intro()">Show/Hide Introduction</button>
+    <div id="introduction">Introduction will appear here.</div>
+    <a href="https://discord.com/channels/1424833747747864589/1528071225308348486">All Game Guide</a>
+  </div>
+  <div style="margin-top:12px;">
+    <button onclick="basic()">Show/Hide Basics</button>
+    <div id="basics">Basics will appear here.</div>
+    <a href="https://discord.com/channels/1424833747747864589/1440319418218446948">Game FAQs</a>
+    <a href="https://discord.com/channels/1424833747747864589/1549129641841664070">Fairies FAQs</a>
+  </div>
+  <div style="margin-top:12px;">
+    <button onclick="tech()">Show/Hide Tech Tree</button>
+    <div id="techtree">Tech tree will appear here.</div>
+    <a href="https://discord.com/channels/1424833747747864589/1432031511787339786">Tech Tree Guide</a>
+  </div>
+  <div style="margin-top:12px;">
+    <button onclick="clan()">Show/Hide Clan Wars</button>
+    <div id="clanwars">Clan wars will appear here.</div>
+    <a href="https://discord.com/channels/1424833747747864589/1495757412760682547">Clan Wars Guide</a>
+    <a href="https://discord.com/channels/1424833747747864589/1526606274400092301">Clan Tech Guide</a>
+  </div>
+  <div style="margin-top:12px;">
+    <button onclick="ascend()">Show/Hide Ascension</button>
+    <div id="ascension">Ascension will appear here.</div>
+    <a href="https://discord.com/channels/1424833747747864589/1492860488520957972">Ascension Guide</a>
+  </div>
+  <div style="margin-top:12px;">
+    <button onclick="expand()">Show/Hide Expansion</button>
+    <div id="expansion">Expansion will appear here.</div>
+    <a href="https://discord.com/channels/1424833747747864589/1571860616166248568">Expansion Guide</a>
+  </div>
+
+      <div class="nav" style="margin-top:20px;">
+        <a href="https://discord.gg/fmaster" class="card" target="_blank" rel="noopener noreferrer">
+          <div class="icon">🔨</div>
+          <div>Discord Link</div>
+        </a>
+        <a href="https://ieagalei.github.io/FmDPS/" class="card">
+          <div class="icon">🧮</div>
+          <div>DPS Tool</div>
+        </a>
+        <a href="forge.html" class="card">
+          <div class="icon">🛠️</div>
+          <div>Forge Maths</div>
+        </a>
+        <a href="research.html" class="card">
+          <div class="icon">🌳</div>
+          <div>Tech Tree Maths</div>
+        </a>
+        <a href="build.html" class="card">
+          <div class="icon">👷</div>
+          <div>Build Maths</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    function intro() {
+      let introText = '';
+	    if ($('introduction').textContent === 'Introduction will appear here.') {
+        introText += `1. Forge Master is an idle game.\n`;
+        introText += `2. At the start you should explore/read everything including (i) info buttons.\n`;
+        introText += `3. Stage progression unlock features including chat, clans, events, etc.\n`;
+        introText += `4. Tip: In the beginning, focus on the forge upgrades and progress as fast as you can.\n`;
+        introText += `5. Tip: When you unlock substats/effects, focus on Regen and HP to maximise your survivability.\n`;
+      } else {
+        introText = 'Introduction will appear here.';
+      }
+      $('introduction').textContent = introText;
+    }
+    function basic() {
+      let basicText = '';
+	    if ($('basics').textContent === 'Basics will appear here.') {
+        basicText += `1. Best way to play the game is with some planning, maths and consistent daily/weekly actions.\n`;
+        basicText += `2. It is important to consider your forge/equipment, skills, pets and mounts for growth (aka 4 pillars).\n`;
+        basicText += `3. Initially dungeons are the main source of resources so do them daily (UTC reset).\n`;
+        basicText += `4. Make sure you find a good clan you are happy with, you will spend most of your time playing the game with these members.\n`;
+        basicText += `5. PVP league, clan wars and clan races ends after 6 days so day 7 (often Monday depending on timezone) is the day for collecting rewards. Do not miss it.\n`;
+        basicText += `6. Tip: Once you join a clan, make sure you only spend resources on days that you earn clan war points.\n`;
+        basicText += `7. Tip: Tier ups in pillars is how you grow, so avoid avoid leveling skills/pets/mounts as these actions provide more clan war points.\n`;
+      } else {
+        basicText = 'Basics will appear here.';
+      }
+      $('basics').textContent = basicText;
+    }
+    function tech() {
+      let techText = '';
+	    if ($('techtree').textContent === 'Tech tree will appear here.') {
+        techText += `1. Tech Tree affects every aspect of the game so it is important to read every node and understand your options.\n`;
+        techText += `2. Every Tree repeats itself 5 times before a final partial 6th tier and each tier/repeat will increase the cost and time required.\n`;
+        techText += `3. The forge tree affects forge/hammers/gold and this will be the core of your game.\n`;
+        techText += `4. The power tree affects the forge and also mounts.\n`;
+        techText += `5. The skills/pets/tech tree affects everything else.\n`;
+        techText += `6. Tip: Just do every single tier 1 node in all trees at the start. \n`;
+        techText += ` - Start with research speed/cost then max out everything in the forge tree and then complete the other two tree.\n`;
+        techText += `7. Tip: You can also repeat for tier 2 but only 5/5 the most important nodes.\n`;
+        techText += ` - Research speed, tech cost, idle time\n`;
+        techText += ` - Forge speed, forge cost, sale price, lucky hammer\n`;
+        techText += ` - Summon costs, extra summons, dungeon rewards\n`;
+        techText += ` - Egg hatch (after this only focus mythic and ultimate)\n`;
+        techText += `8. Tip: After this just rush research speed/cost down to tier 5 before deciding your focus (which tree/pillar to upgrade to T5/T6).\n`;
+      } else {
+        techText = 'Tech tree will appear here.';
+      }
+      $('techtree').textContent = techText;
+    }
+    function clan() {
+      let clanText = '';
+	    if ($('clanwars').textContent === 'Clan wars will appear here.') {
+        clanText += `1. Most of the game is related to the clan so if you don't like it's members, change clans as soon as possible.\n`;
+        clanText += `2. Every war follows the same format (rarely changes) so best to memorise and plan ahead. This allows you to claim rewards/actions such as hatching eggs or finishing tech research at the start of the day.\n`;
+        clanText += `3. Clan missions are very important for earning mount keys (winders) and clan tech vials. If you don't agree with how your clan uses vials for the clan tech, it may be best to find another clan.\n`;
+        clanText += `4. Clan wars consist of 5 days with various actions providing points and a 6th day focused on fights/brawl. Clan tech can affect these days, rewards as well as personal power buffs.\n`;
+        clanText += `5. Tip: Try to keep your thief dungeon 20-30 levels below the others so your mission level stays low. This is also important in case you move clans or the season (8 weeks) ends and clan tech buffs are reset.\n`;
+        clanText += `6. Tip: Aside from forge, you can save up your other 3 pillars and only use when you need clan war points. \n`;
+        clanText += ` - Skills easiest to save, but provides the least growth or points\n`;
+        clanText += ` - Pets provide decent point and the most points but you should try hatch as many high tier eggs before merging/ascending\n`;
+        clanText += ` - Mounts both provide a lot of points and growth/power, they should only be saved if another pillar is siginificantly higher than the rest\n`;
+        clanText += `7. Tip: Consider saving points after reaching the highest tier and before your first ascension as each unplanned ascensions can result in a loss of power/progress. \n`;
+      } else {
+        clanText = 'Clan wars will appear here.';
+      }
+      $('clanwars').textContent = clanText;
+    }
+    function ascend() {
+      let ascendText = '';
+	    if ($('ascension').textContent === 'Ascension will appear here.') {
+        ascendText += `1. Ascension is a mechanic that lets you reset 1 pillar for a 50x boost. You can ascend the 4 pillars up to 3 times each.\n`;
+        ascendText += `2. As mentioned previously forge is the slowlest and strongest so you should never stop upgrading the forge.\n`;
+        ascendText += `3. Skills can provide a momentarily strong boost in a chaotic way. Useful for dungeons but does not help clan missions or clan brawls.\n`;
+        ascendText += `4. Pets are a decent pillar to focus for points and progress but there may be a lot of hatching involved.\n`;
+        ascendText += `5. Mounts are similar to pets but without dungeons, it can be harder to progress.\n`;
+        ascendText += `6. Each pillar can be ascended separately so focusing on one can bring very quick results and growth but may also delay your ability to progress in the other pillars.\n`;
+        ascendText += `Tip: plan ahead for ascensions and do more tech research of what you will ascend soon for better use of your resources.\n`;
+        ascendText += `Tip: You can focus any pillar for quick growth but do not neglect your forge tech tree and progress/ascensions.\n`;
+      } else {
+        ascendText = 'Ascension will appear here.';
+      }
+      $('ascension').textContent = ascendText;
+    }
+    function expand() {
+      let expandText = '';
+	    if ($('expansion').textContent === 'Expansion will appear here.') {
+        expandText += `1. The end game expansion is a new update that allows for progress after the 3 ascensions.\n`;
+        expandText += `2. Each pillar has 3 new tiers with a 4-8x power boost per tier. \n`;
+        expandText += `3. It requires significantly more resources than previous tiers and ascensions combined.\n`;
+        expandText += `4. There is a change in balance which can affect how you plan your growth/progressions.\n`;
+        expandText += `5. A longer road means a focused build on 1 pillar can go further before causing a bigger delay in final build (maximising all 4 pillars).\n`;
+        expandText = 'Expansion will appear here.';
+      }
+      $('expansion').textContent = expandText;
+    }
+  </script>
+</body>
+</html>
