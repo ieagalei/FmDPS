@@ -7,7 +7,7 @@
   <style>
     :root{
       --panel: #162;
-      --text: #9fc;
+      --text: #fff;
     }
     a:link {
       color: #8be;
@@ -21,8 +21,8 @@
     a:active {
       color: #e88;
     }
-    body { font-family: Arial, sans-serif; padding: 20px; background: #040404; color: var(--text); }
-    button { color:#ff3; background:#6bf; margin-top: 12px; padding: 8px 14px; }
+    body { font-family: Arial, sans-serif; padding: 20px; background: #444; color: var(--text); }
+    button { color:#363; background:#6bf; margin-top: 12px; padding: 8px 14px; }
     #introduction { white-space: pre-wrap; }
     #basics { white-space: pre-wrap; }
     #techtree { white-space: pre-wrap; }
@@ -81,12 +81,12 @@
   </div>
   <div style="margin-top:12px;">
     <button onclick="tech()">Show/Hide Tech Tree</button>
-    <div id="techtree">Tech tree will appear here.</div>
+    <div id="techtree">Tech Tree will appear here.</div>
     <a href="https://discord.com/channels/1424833747747864589/1432031511787339786">Tech Tree Guide</a>
   </div>
   <div style="margin-top:12px;">
     <button onclick="clan()">Show/Hide Clan Wars</button>
-    <div id="clanwars">Clan wars will appear here.</div>
+    <div id="clanwars">Clan Wars will appear here.</div>
     <a href="https://discord.com/channels/1424833747747864589/1495757412760682547">Clan Wars Guide</a>
     <a href="https://discord.com/channels/1424833747747864589/1526606274400092301">Clan Tech Guide</a>
   </div>
@@ -158,7 +158,7 @@
     }
     function tech() {
       let techText = '';
-	    if ($('techtree').textContent === 'Tech tree will appear here.') {
+	    if ($('techtree').textContent === 'Tech Tree will appear here.') {
         techText += `1. The Tech Tree affects every part of the game. Read each node and understand your options.\n`;
         techText += `2. Each tree repeats 5 times, followed by a partial 6th tier. Every repeat increases research costs and time.\n`;
         techText += `3. Forge Tree: Affects Forge, Hammers and Gold. This is the core of your progress.\n`;
@@ -175,13 +175,13 @@
         techText += ` - Egg Hatch. After this, focus only on Mythic and Ultimate.\n`;
         techText += `8. Tip: After Tier 2, rush Research Speed and Tech Cost towards Tier 5. Then decide which tree or pillar to focus on for Tier 5 or Tier 6.\n`;
       } else {
-        techText = 'Tech tree will appear here.';
+        techText = 'Tech Tree will appear here.';
       }
       $('techtree').textContent = techText;
     }
     function clan() {
       let clanText = '';
-	    if ($('clanwars').textContent === 'Clan wars will appear here.') {
+	    if ($('clanwars').textContent === 'Clan Wars will appear here.') {
         clanText += `1. Much of the game revolves around your clan. If you don't like the members, find another clan early.\n`;
         clanText += `2. Clan Wars usually follow the same format. Learn the schedule and plan ahead. This lets you claim rewards, hatch eggs or finish research at the start of the day.\n`;
         clanText += `3. Clan Missions are important for earning Mount Keys (Winders) and Clan Tech Vials. If you disagree with how your clan uses vials, consider finding another clan.\n`;
@@ -193,7 +193,7 @@
         clanText += ` - Mounts: Provide significant growth, power and points. Only save them if another pillar is much higher\n`;
         clanText += `7. Tip: Consider saving points after reaching the highest tier and before your first Ascension. Unplanned Ascensions can result in lost power and progress.\n`;
       } else {
-        clanText = 'Clan wars will appear here.';
+        clanText = 'Clan Wars will appear here.';
       }
       $('clanwars').textContent = clanText;
     }
