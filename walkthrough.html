@@ -152,8 +152,8 @@
     function tech() {
       let techText = '';
 	    if ($('techtree').textContent === 'Tech tree will appear here.') {
-        techText += `1. Tech Tree affects every aspect of the game so it is important to read every node and understand your options.\n`;
-        techText += `2. Every Tree repeats itself 5 times before a final partial 6th tier and each tier/repeat will increase the cost and time required.\n`;
+        techText += `1. Tech tree affects every aspect of the game so it is important to read every node and understand your options.\n`;
+        techText += `2. Every tree repeats itself 5 times before a final partial 6th tier and each tier/repeat will increase the cost and time required.\n`;
         techText += `3. The forge tree affects forge/hammers/gold and this will be the core of your game.\n`;
         techText += `4. The power tree affects the forge and also mounts.\n`;
         techText += `5. The skills/pets/tech tree affects everything else.\n`;
@@ -212,6 +212,7 @@
         expandText += `3. It requires significantly more resources than previous tiers and ascensions combined.\n`;
         expandText += `4. There is a change in balance which can affect how you plan your growth/progressions.\n`;
         expandText += `5. A longer road means a focused build on 1 pillar can go further before causing a bigger delay in final build (maximising all 4 pillars).\n`;
+      } else {
         expandText = 'Expansion will appear here.';
       }
       $('expansion').textContent = expandText;
